@@ -1,5 +1,6 @@
 """One-pass CSV profiling and deterministic discovery features."""
 
+from collections import OrderedDict
 import csv
 import hashlib
 import io
@@ -46,10 +47,28 @@ def infer(value):
     return "text"
 
 
+# Single-user, sequential service. Keep two serialized profiles, never input
+# bytes, parsed records, or caller-owned dictionaries. Only successful scans
+# enter the cache. The lookup includes the BOM and original record endings.
+_profiles = OrderedDict()
+
+
 def profile(data):
     require(isinstance(data, str) and "\0" not in data, "Expected UTF-8 CSV text.")
     raw = data.encode()
     require(len(raw) <= MAX_CSV, "CSV exceeds 4 MiB.")
+    digest = sha(raw)
+    if digest in _profiles:
+        _profiles.move_to_end(digest)
+        return json.loads(_profiles[digest])
+    value = _scan(data, digest)
+    _profiles[digest] = json.dumps(value, separators=(',', ':'))
+    if len(_profiles) > 2:
+        _profiles.popitem(last=False)
+    return value
+
+
+def _scan(data, digest):
     reader = csv.reader(
         io.StringIO(data.removeprefix("\ufeff"), newline=""), strict=True
     )
@@ -92,7 +111,7 @@ def profile(data):
     for col, seen in zip(columns, unique):
         col["distinct"] = len(seen)
     return dict(
-        rows=rows, columns=columns, sha256=sha(raw), schema=schema_hash(columns)
+        rows=rows, columns=columns, sha256=digest, schema=schema_hash(columns)
     )
 
 

@@ -246,7 +246,9 @@ function results(run) {
     ])}
     <div class="trace">${p.trace.map((kind, i) => `<span class="${kind}" title="Block ${i + 1} · ${kind}">${p.trace.length > 9 ? kind[0] : kind === 'bits' ? 'Bitmap' : kind}</span>`).join('')}</div>
     <small>${s.blocks} blocks · ${kb(p.decoded)} encoded data accessed by decode · ${kb(s.indexLimit)} index budget</small>
-    <details><summary>Storage and build costs</summary><p>Projection and encoding ${t.build.toFixed(2)} ms · SQLite load ${t.load.toFixed(2)} ms · Index objects ${kb(t.indexObjects)}</p>
+    <details><summary>Storage and build costs</summary><p>Projection and encoding ${t.build.toFixed(2)} ms · SQLite load ${t.load.toFixed(2)} ms</p>
+    <p>Projected data and indexes · ${kb(s.payload + s.index)} logical · ${kb(t.baseObjects + t.indexObjects)} estimated in memory</p>
+    <p class="muted">Data objects ${kb(t.baseObjects)} · Index objects ${kb(t.indexObjects)}. Shared references may be counted again. These figures exclude raw and joined rows, SQLite, and export buffers.</p>
     ${table(
       ['Column', 'Encoding', 'Payload', 'Index'],
       s.columns.map((c) => [c.name, c.codecs.join(', '), kb(c.bytes), kb(c.index)]),

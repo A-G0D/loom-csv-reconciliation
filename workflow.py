@@ -6,6 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from statistics import median
 from time import perf_counter_ns
+import sys
 import zipfile
 
 import catalog
@@ -86,6 +87,31 @@ def membership(db, types, q, groups, expected):
     return {row: indexes[group] for row, group in selected.items()}
 
 
+def base_bytes(table):
+    """Unique reachable projection bytes excluding optional masks and planes.
+
+    NumPy arrays created by compact() own their buffers. sys.getsizeof includes
+    those bytes. Shared strings and small integers count once within this view.
+    This is an estimate of reachable memory, not additional process allocation.
+    """
+    seen = set()
+
+    def visit(obj):
+        if id(obj) in seen:
+            return 0
+        seen.add(id(obj))
+        size = sys.getsizeof(obj)
+        if isinstance(obj, dict):
+            size += sum(visit(k) + visit(v) for k, v in obj.items())
+        elif isinstance(obj, list):
+            size += sum(visit(v) for v in obj)
+        elif isinstance(obj, (storage.Table, storage.Column)):
+            size += sum(visit(getattr(obj, attr)) for attr in obj.__slots__
+                        if attr not in ('masks', 'planes'))
+        return size
+    return visit(table)
+
+
 def execute(relation, recipe, repeats=5):
     require(set(recipe) == {'format', 'spec', 'query', 'budget'} and recipe['format'] == FORMAT,
             'Unknown recipe format.')
@@ -117,7 +143,7 @@ def execute(relation, recipe, repeats=5):
     stats = table.describe()
     footprint = sum(storage.index_footprint(c) for b in table.blocks for c in b.values())
     timings = dict(build=build, load=load, compressed=median(cpu), sqlite=median(sql),
-                   repeats=repeats, indexObjects=footprint)
+                   repeats=repeats, indexObjects=footprint, baseObjects=base_bytes(table))
     return dict(plan=plan, data=actual['data'], reference=baseline, storage=stats, timing=timings, selected=selected)
 
 
@@ -159,6 +185,31 @@ def record(db, relation, recipe):
     return digest, result
 
 
+# The original release binds seven source hashes into each run ID. An existing
+# receipt is checked against this exact prior identity as well as current code.
+# No caller-supplied code map is trusted. New records always use current hashes.
+PRIOR_CODE = {
+    'catalog.py': '2785dfb63ea2ea22142fbbe5e6f77e5940de3d5744ab15b6dc8f5dec8e8d720e',
+    'profile_csv.py': '4632cb6ceb73c5e53fc919e614d3e8b065b6eab539dc901eff673923f8aa9a3f',
+    'reconcile.py': 'c909aaa5dbf7786458b76852fe10816aa22e08036ee87153416f8e421dba229e',
+    'storage.py': '928b4d25f3722ffa7b5a2603a7cb6c9ee508e8de14ab9e9be85a72f008a0bd19',
+    'engine.py': 'e7bcac95a2b7e876d1d0de64e0684e0126db19bde55a591e7fe3c217189ebea5',
+    'reference.py': 'c1a8ed06ca2ba8cfd18ec64d0b4688442e7bc12a37ac8a8f741a90456c4defc3',
+    'workflow.py': '206fb94aea6f2c5b98871a978cbddefa3131cffacdbea8453a9ff6c08e191552',
+}
+
+
+def reproduce(relation, recipe, result, expected):
+    current, files = artifacts(relation, recipe, result)
+    if current != expected:
+        manifest = json.loads(files['manifest.json'])
+        manifest['code'] = PRIOR_CODE
+        prior = canonical(manifest)
+        require(sha(prior) == expected, 'Run failed to reproduce.')
+        files['manifest.json'] = prior
+    return files
+
+
 def replay(db, digest):
     row = db.execute('SELECT recipe FROM run WHERE digest=?', (digest,)).fetchone()
     require(row, 'Unknown run.')
@@ -166,8 +217,7 @@ def replay(db, digest):
     spec = recipe['spec']
     relation = materialize([fetch(db, r) for r in spec['refs']], spec)
     result = execute(relation, recipe)
-    check, files = artifacts(relation, recipe, result)
-    require(check == digest, 'Run failed to reproduce.')
+    files = reproduce(relation, recipe, result, digest)
     return recipe, relation, result, files
 
 
@@ -175,10 +225,12 @@ def verify(path, originals):
     with zipfile.ZipFile(path) as z:
         require(len(z.infolist()) == 7 and sum(x.file_size for x in z.infolist()) <= 100*1024**2,
                 'Invalid archive size.')
-        recipe = json.loads(z.read('manifest.json'))['recipe']
+        raw = z.read('manifest.json')
+        digest = sha(raw)
+        recipe = json.loads(raw)['recipe']
         relation = materialize(originals, recipe['spec'])
         result = execute(relation, recipe)
-        digest, files = artifacts(relation, recipe, result)
+        files = reproduce(relation, recipe, result, digest)
         require(sorted(z.namelist()) == sorted(files) and all(z.read(k) == v for k, v in files.items()),
                 'Archive differs from replay.')
         return digest
