@@ -56,6 +56,9 @@ def run(path, interpreter, chromium):
 
             expect(loc('#result')).to_contain_text('305,784')
             assert loc('.bits').count()==3 and loc('.skip').count()==2
+            click('#result details:first-of-type summary')
+            expect(loc('#result')).to_contain_text('Projected data and indexes')
+            assert 'NaN' not in loc('#result').inner_text()
             click('#catalog')
             upload('bad', b'k,k\na,a')
             expect(loc('#warning')).to_contain_text('Duplicate')

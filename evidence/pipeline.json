@@ -1,0 +1,3203 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "data": "ab13aaf42253d7ed83069f1ef549661682023b61905b59a01a150a0f562b6b60",
+  "cases": [
+    {
+      "revision": 1,
+      "below": 0,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 843.409853,
+            "import_v1": 112.675875,
+            "audit": 120.481573,
+            "join": 120.895309,
+            "query_request": 138.638559,
+            "export_sync": 513.218315,
+            "pipeline": 1005.931354,
+            "cold": 1849.571289,
+            "build": 31.898612,
+            "sqlite_load": 66.66744,
+            "warm_compressed": 0.060891,
+            "warm_sqlite": 1.158666
+          },
+          "direct_sqlite_ms": {
+            "load": 29.262182,
+            "direct_join_group": 1.371915
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114661,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 43786240,
+            "peak_rss": 67252224
+          },
+          "manifest": "635986c6572c2423998606b58755728de152f336f458afa202209ce7cf153c58"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 470.749703,
+            "import_v1": 83.263516,
+            "audit": 48.089582,
+            "join": 96.082411,
+            "query_request": 124.886493,
+            "export_sync": 294.982139,
+            "pipeline": 647.327705,
+            "cold": 1118.367837,
+            "build": 44.639309,
+            "sqlite_load": 45.937306,
+            "warm_compressed": 0.057135,
+            "warm_sqlite": 1.276093
+          },
+          "direct_sqlite_ms": {
+            "load": 40.926019,
+            "direct_join_group": 2.486771
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114659,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41697280,
+            "peak_rss": 64184320
+          },
+          "manifest": "c2f67fc42724132972600e06cd27b6232ddc366cf25cfc3d98cd6683aa35b55c"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 681.013732,
+            "import_v1": 109.30043,
+            "audit": 37.577802,
+            "join": 103.818433,
+            "query_request": 109.126813,
+            "export_sync": 277.88694,
+            "pipeline": 637.732161,
+            "cold": 1318.931997,
+            "build": 28.109752,
+            "sqlite_load": 44.020742,
+            "warm_compressed": 0.022864,
+            "warm_sqlite": 0.904575
+          },
+          "direct_sqlite_ms": {
+            "load": 25.621339,
+            "direct_join_group": 0.594228
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114659,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 44728320,
+            "peak_rss": 66949120
+          },
+          "manifest": "c2f67fc42724132972600e06cd27b6232ddc366cf25cfc3d98cd6683aa35b55c"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 505.617435,
+            "import_v1": 76.802366,
+            "audit": 118.772346,
+            "join": 193.179707,
+            "query_request": 147.037226,
+            "export_sync": 499.192256,
+            "pipeline": 1035.007144,
+            "cold": 1540.934737,
+            "build": 30.8862,
+            "sqlite_load": 79.401456,
+            "warm_compressed": 0.042082,
+            "warm_sqlite": 1.431163
+          },
+          "direct_sqlite_ms": {
+            "load": 49.967976,
+            "direct_join_group": 0.567047
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114661,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41766912,
+            "peak_rss": 64507904
+          },
+          "manifest": "635986c6572c2423998606b58755728de152f336f458afa202209ce7cf153c58"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 525.019439,
+            "import_v1": 121.843869,
+            "audit": 102.079356,
+            "join": 204.208265,
+            "query_request": 94.764269,
+            "export_sync": 322.327116,
+            "pipeline": 845.244187,
+            "cold": 1371.05268,
+            "build": 28.127518,
+            "sqlite_load": 43.47348,
+            "warm_compressed": 0.03378,
+            "warm_sqlite": 0.903423
+          },
+          "direct_sqlite_ms": {
+            "load": 27.16725,
+            "direct_join_group": 0.651182
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114661,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 42749952,
+            "peak_rss": 65421312
+          },
+          "manifest": "635986c6572c2423998606b58755728de152f336f458afa202209ce7cf153c58"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 566.604716,
+            "import_v1": 89.991869,
+            "audit": 29.499463,
+            "join": 102.509005,
+            "query_request": 94.858202,
+            "export_sync": 217.510668,
+            "pipeline": 534.388946,
+            "cold": 1101.388275,
+            "build": 29.246824,
+            "sqlite_load": 35.331753,
+            "warm_compressed": 0.050915,
+            "warm_sqlite": 1.038977
+          },
+          "direct_sqlite_ms": {
+            "load": 24.854393,
+            "direct_join_group": 0.529589
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114659,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 45101056,
+            "peak_rss": 67325952
+          },
+          "manifest": "c2f67fc42724132972600e06cd27b6232ddc366cf25cfc3d98cd6683aa35b55c"
+        }
+      ],
+      "selected": 0,
+      "rows": 19735,
+      "groups": [],
+      "trace": [
+        "skip",
+        "skip",
+        "skip",
+        "skip",
+        "skip"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 0,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 334.616557,
+            "import_v1": 80.004308,
+            "import_v2": 84.592395,
+            "audit": 33.854145,
+            "join": 69.303488,
+            "query_request": 85.796395,
+            "export_sync": 239.263632,
+            "pipeline": 592.836966,
+            "cold": 927.709404,
+            "build": 21.250686,
+            "sqlite_load": 34.845682,
+            "warm_compressed": 0.037545,
+            "warm_sqlite": 0.988893
+          },
+          "direct_sqlite_ms": {
+            "load": 26.257682,
+            "direct_join_group": 0.629395
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123295,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44068864,
+            "peak_rss": 72278016
+          },
+          "manifest": "844a073248dafe8469d28919719576f3034248b18447ef32ea7af4ba5f5cad6b"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 528.869022,
+            "import_v1": 79.323477,
+            "import_v2": 81.818944,
+            "audit": 111.145221,
+            "join": 163.295645,
+            "query_request": 140.55508,
+            "export_sync": 283.315557,
+            "pipeline": 859.47803,
+            "cold": 1388.799447,
+            "build": 65.557119,
+            "sqlite_load": 51.14334,
+            "warm_compressed": 0.029693,
+            "warm_sqlite": 0.89178
+          },
+          "direct_sqlite_ms": {
+            "load": 28.061694,
+            "direct_join_group": 0.836499
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123293,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41963520,
+            "peak_rss": 69513216
+          },
+          "manifest": "9af6b41e70dcd0d88222557b8b1bf9e0cb0b977b9d3b7987381c01d21da80214"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 403.613045,
+            "import_v1": 85.394991,
+            "import_v2": 96.508171,
+            "audit": 105.935503,
+            "join": 164.112164,
+            "query_request": 84.473968,
+            "export_sync": 271.235215,
+            "pipeline": 807.683905,
+            "cold": 1211.555881,
+            "build": 21.739443,
+            "sqlite_load": 34.645419,
+            "warm_compressed": 0.04767,
+            "warm_sqlite": 1.057504
+          },
+          "direct_sqlite_ms": {
+            "load": 38.405278,
+            "direct_join_group": 0.871461
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123293,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41091072,
+            "peak_rss": 69386240
+          },
+          "manifest": "9af6b41e70dcd0d88222557b8b1bf9e0cb0b977b9d3b7987381c01d21da80214"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 477.663355,
+            "import_v1": 90.507202,
+            "import_v2": 110.412611,
+            "audit": 68.104074,
+            "join": 81.094051,
+            "query_request": 119.26242,
+            "export_sync": 323.202132,
+            "pipeline": 792.60953,
+            "cold": 1270.534569,
+            "build": 38.329692,
+            "sqlite_load": 46.790365,
+            "warm_compressed": 0.022353,
+            "warm_sqlite": 0.896598
+          },
+          "direct_sqlite_ms": {
+            "load": 37.233911,
+            "direct_join_group": 0.801909
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123295,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44847104,
+            "peak_rss": 71925760
+          },
+          "manifest": "844a073248dafe8469d28919719576f3034248b18447ef32ea7af4ba5f5cad6b"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 599.411001,
+            "import_v1": 96.516473,
+            "import_v2": 110.147897,
+            "audit": 44.484787,
+            "join": 169.216183,
+            "query_request": 185.771736,
+            "export_sync": 553.934258,
+            "pipeline": 1160.097272,
+            "cold": 1759.705763,
+            "build": 49.836821,
+            "sqlite_load": 95.654506,
+            "warm_compressed": 0.06152,
+            "warm_sqlite": 1.049933
+          },
+          "direct_sqlite_ms": {
+            "load": 67.712481,
+            "direct_join_group": 0.775903
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123295,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44023808,
+            "peak_rss": 72261632
+          },
+          "manifest": "844a073248dafe8469d28919719576f3034248b18447ef32ea7af4ba5f5cad6b"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 631.032323,
+            "import_v1": 77.929802,
+            "import_v2": 124.461864,
+            "audit": 167.353792,
+            "join": 203.671667,
+            "query_request": 138.273045,
+            "export_sync": 572.421224,
+            "pipeline": 1284.142261,
+            "cold": 1917.670942,
+            "build": 39.287306,
+            "sqlite_load": 53.046165,
+            "warm_compressed": 0.056673,
+            "warm_sqlite": 0.923494
+          },
+          "direct_sqlite_ms": {
+            "load": 40.597088,
+            "direct_join_group": 4.644992
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123293,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41840640,
+            "peak_rss": 69361664
+          },
+          "manifest": "9af6b41e70dcd0d88222557b8b1bf9e0cb0b977b9d3b7987381c01d21da80214"
+        }
+      ],
+      "selected": 0,
+      "rows": 19735,
+      "groups": [],
+      "trace": [
+        "skip",
+        "skip",
+        "skip",
+        "skip",
+        "skip"
+      ]
+    },
+    {
+      "revision": 1,
+      "below": 1,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 582.240738,
+            "import_v1": 138.67475,
+            "audit": 143.870359,
+            "join": 304.460817,
+            "query_request": 376.042469,
+            "export_sync": 940.173784,
+            "pipeline": 1903.40155,
+            "cold": 2485.941217,
+            "build": 109.842635,
+            "sqlite_load": 98.243804,
+            "warm_compressed": 0.4499,
+            "warm_sqlite": 4.775644
+          },
+          "direct_sqlite_ms": {
+            "load": 25.133186,
+            "direct_join_group": 0.886931
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115213,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41914368,
+            "peak_rss": 64221184
+          },
+          "manifest": "42cea28745266d875d053a53d99af412c2031b1df7919b8b9fb8e70a84ce1530"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 674.621248,
+            "import_v1": 192.090541,
+            "audit": 279.329082,
+            "join": 310.072686,
+            "query_request": 332.96103,
+            "export_sync": 623.511611,
+            "pipeline": 1738.110534,
+            "cold": 2413.117318,
+            "build": 110.740166,
+            "sqlite_load": 121.985305,
+            "warm_compressed": 1.987084,
+            "warm_sqlite": 5.748467
+          },
+          "direct_sqlite_ms": {
+            "load": 89.373864,
+            "direct_join_group": 4.553677
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115206,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 44961792,
+            "peak_rss": 67518464
+          },
+          "manifest": "e91bc887ec6f6b3ea3b2d4e3adf4c8af967f9cf25f7026aa9885936be8f9bae4"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 1044.323289,
+            "import_v1": 134.293444,
+            "audit": 156.487888,
+            "join": 207.703189,
+            "query_request": 134.442438,
+            "export_sync": 953.051094,
+            "pipeline": 1586.242014,
+            "cold": 2630.819579,
+            "build": 37.122079,
+            "sqlite_load": 59.708382,
+            "warm_compressed": 0.326243,
+            "warm_sqlite": 1.568142
+          },
+          "direct_sqlite_ms": {
+            "load": 64.53343,
+            "direct_join_group": 0.821627
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115206,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 44027904,
+            "peak_rss": 67559424
+          },
+          "manifest": "e91bc887ec6f6b3ea3b2d4e3adf4c8af967f9cf25f7026aa9885936be8f9bae4"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 471.528403,
+            "import_v1": 184.027615,
+            "audit": 32.969894,
+            "join": 91.272485,
+            "query_request": 104.197992,
+            "export_sync": 339.508975,
+            "pipeline": 751.998362,
+            "cold": 1230.958578,
+            "build": 28.487558,
+            "sqlite_load": 41.102505,
+            "warm_compressed": 0.292984,
+            "warm_sqlite": 1.544998
+          },
+          "direct_sqlite_ms": {
+            "load": 51.437481,
+            "direct_join_group": 1.960864
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115213,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41676800,
+            "peak_rss": 64176128
+          },
+          "manifest": "42cea28745266d875d053a53d99af412c2031b1df7919b8b9fb8e70a84ce1530"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 951.90688,
+            "import_v1": 102.777869,
+            "audit": 53.572654,
+            "join": 103.152223,
+            "query_request": 138.46719,
+            "export_sync": 399.247296,
+            "pipeline": 797.239334,
+            "cold": 1749.327592,
+            "build": 30.417184,
+            "sqlite_load": 54.672256,
+            "warm_compressed": 0.889497,
+            "warm_sqlite": 1.921385
+          },
+          "direct_sqlite_ms": {
+            "load": 61.921684,
+            "direct_join_group": 2.296023
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115213,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41684992,
+            "peak_rss": 64045056
+          },
+          "manifest": "42cea28745266d875d053a53d99af412c2031b1df7919b8b9fb8e70a84ce1530"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 1209.600312,
+            "import_v1": 133.805122,
+            "audit": 339.669757,
+            "join": 338.600901,
+            "query_request": 329.071322,
+            "export_sync": 646.271747,
+            "pipeline": 1787.442934,
+            "cold": 2997.545129,
+            "build": 81.498063,
+            "sqlite_load": 143.837651,
+            "warm_compressed": 1.56004,
+            "warm_sqlite": 3.081472
+          },
+          "direct_sqlite_ms": {
+            "load": 108.922793,
+            "direct_join_group": 3.904572
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115206,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 43610112,
+            "peak_rss": 66367488
+          },
+          "manifest": "e91bc887ec6f6b3ea3b2d4e3adf4c8af967f9cf25f7026aa9885936be8f9bae4"
+        }
+      ],
+      "selected": 822,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          5880
+        ],
+        [
+          "Mon",
+          6120
+        ],
+        [
+          "Sat",
+          5600
+        ],
+        [
+          "Sun",
+          5700
+        ],
+        [
+          "Thu",
+          5910
+        ],
+        [
+          "Tue",
+          7930
+        ],
+        [
+          "Wed",
+          6250
+        ]
+      ],
+      "trace": [
+        "vector",
+        "vector",
+        "vector",
+        "vector",
+        "bits"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 1,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 767.62383,
+            "import_v1": 123.056173,
+            "import_v2": 189.207221,
+            "audit": 600.245102,
+            "join": 254.774225,
+            "query_request": 129.340818,
+            "export_sync": 774.21077,
+            "pipeline": 2070.86253,
+            "cold": 2838.893813,
+            "build": 29.891302,
+            "sqlite_load": 54.899057,
+            "warm_compressed": 0.426431,
+            "warm_sqlite": 1.981302
+          },
+          "direct_sqlite_ms": {
+            "load": 96.958094,
+            "direct_join_group": 2.690862
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123846,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 43978752,
+            "peak_rss": 72384512
+          },
+          "manifest": "f5745e5ad3eea78b04bf530f6a916e775994e2c3056bd1e34f03221588bfce8c"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 904.460592,
+            "import_v1": 142.891184,
+            "import_v2": 274.067003,
+            "audit": 78.643319,
+            "join": 251.264591,
+            "query_request": 223.812283,
+            "export_sync": 570.233552,
+            "pipeline": 1540.942476,
+            "cold": 2445.603925,
+            "build": 69.864423,
+            "sqlite_load": 92.691461,
+            "warm_compressed": 0.584135,
+            "warm_sqlite": 2.238633
+          },
+          "direct_sqlite_ms": {
+            "load": 101.614094,
+            "direct_join_group": 2.303943
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123850,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 42201088,
+            "peak_rss": 70311936
+          },
+          "manifest": "7dfa439fa73e508359b58683a93c955f1f82ef3ce6c4fed7ec6d384302e10ea9"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 777.209377,
+            "import_v1": 163.416937,
+            "import_v2": 199.110256,
+            "audit": 91.71806,
+            "join": 222.502459,
+            "query_request": 317.870912,
+            "export_sync": 418.78108,
+            "pipeline": 1413.433875,
+            "cold": 2191.982173,
+            "build": 56.559865,
+            "sqlite_load": 174.967609,
+            "warm_compressed": 1.620287,
+            "warm_sqlite": 3.333773
+          },
+          "direct_sqlite_ms": {
+            "load": 85.23211,
+            "direct_join_group": 0.83087
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123850,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 43487232,
+            "peak_rss": 70819840
+          },
+          "manifest": "7dfa439fa73e508359b58683a93c955f1f82ef3ce6c4fed7ec6d384302e10ea9"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 688.349788,
+            "import_v1": 90.350016,
+            "import_v2": 153.454765,
+            "audit": 234.04808,
+            "join": 242.55652,
+            "query_request": 302.952298,
+            "export_sync": 640.028527,
+            "pipeline": 1663.414874,
+            "cold": 2351.983426,
+            "build": 57.986772,
+            "sqlite_load": 96.001153,
+            "warm_compressed": 4.138596,
+            "warm_sqlite": 9.749136
+          },
+          "direct_sqlite_ms": {
+            "load": 78.174629,
+            "direct_join_group": 2.116694
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123846,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 40812544,
+            "peak_rss": 69038080
+          },
+          "manifest": "f5745e5ad3eea78b04bf530f6a916e775994e2c3056bd1e34f03221588bfce8c"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 625.263481,
+            "import_v1": 105.440731,
+            "import_v2": 140.917242,
+            "audit": 142.361674,
+            "join": 231.666724,
+            "query_request": 234.239147,
+            "export_sync": 484.845177,
+            "pipeline": 1339.500369,
+            "cold": 1965.063504,
+            "build": 60.566127,
+            "sqlite_load": 92.245432,
+            "warm_compressed": 0.978328,
+            "warm_sqlite": 2.896598
+          },
+          "direct_sqlite_ms": {
+            "load": 35.023366,
+            "direct_join_group": 1.018017
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123846,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 44847104,
+            "peak_rss": 72151040
+          },
+          "manifest": "f5745e5ad3eea78b04bf530f6a916e775994e2c3056bd1e34f03221588bfce8c"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 421.22415,
+            "import_v1": 136.19764,
+            "import_v2": 95.897151,
+            "audit": 53.524558,
+            "join": 88.313147,
+            "query_request": 114.09789,
+            "export_sync": 313.438281,
+            "pipeline": 801.495218,
+            "cold": 1223.250534,
+            "build": 27.365189,
+            "sqlite_load": 46.374119,
+            "warm_compressed": 0.391079,
+            "warm_sqlite": 1.199686
+          },
+          "direct_sqlite_ms": {
+            "load": 38.564413,
+            "direct_join_group": 1.138775
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 123850,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 45015040,
+            "peak_rss": 72212480
+          },
+          "manifest": "7dfa439fa73e508359b58683a93c955f1f82ef3ce6c4fed7ec6d384302e10ea9"
+        }
+      ],
+      "selected": 822,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          5880
+        ],
+        [
+          "Mon",
+          6120
+        ],
+        [
+          "Sat",
+          5600
+        ],
+        [
+          "Sun",
+          5700
+        ],
+        [
+          "Thu",
+          5910
+        ],
+        [
+          "Tue",
+          7930
+        ],
+        [
+          "Wed",
+          6250
+        ]
+      ],
+      "trace": [
+        "vector",
+        "vector",
+        "vector",
+        "vector",
+        "bits"
+      ]
+    },
+    {
+      "revision": 1,
+      "below": 5,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 439.306883,
+            "import_v1": 81.922346,
+            "audit": 128.052923,
+            "join": 171.313488,
+            "query_request": 107.090178,
+            "export_sync": 388.099929,
+            "pipeline": 876.501716,
+            "cold": 1316.119399,
+            "build": 24.447951,
+            "sqlite_load": 37.466833,
+            "warm_compressed": 0.433942,
+            "warm_sqlite": 2.298973
+          },
+          "direct_sqlite_ms": {
+            "load": 38.327487,
+            "direct_join_group": 3.705025
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114139,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 45015040,
+            "peak_rss": 67682304
+          },
+          "manifest": "8e944fc0b92dd78834631f0fbae32b1d01d73de25f7389529926fffca8ad62cb"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 543.266685,
+            "import_v1": 115.82781,
+            "audit": 61.927922,
+            "join": 109.769714,
+            "query_request": 145.82852,
+            "export_sync": 318.87072,
+            "pipeline": 752.245376,
+            "cold": 1295.718306,
+            "build": 37.901739,
+            "sqlite_load": 48.11,
+            "warm_compressed": 0.53969,
+            "warm_sqlite": 2.502505
+          },
+          "direct_sqlite_ms": {
+            "load": 55.388347,
+            "direct_join_group": 3.28887
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114142,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 45125632,
+            "peak_rss": 67612672
+          },
+          "manifest": "1fccfa364fb957856f83b7115b31ca2714d521cb292e77fdaea12687c346e731"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 594.278332,
+            "import_v1": 168.563865,
+            "audit": 41.699172,
+            "join": 102.929311,
+            "query_request": 124.106829,
+            "export_sync": 337.513341,
+            "pipeline": 774.83436,
+            "cold": 1371.069149,
+            "build": 31.484421,
+            "sqlite_load": 43.431692,
+            "warm_compressed": 0.450187,
+            "warm_sqlite": 2.933984
+          },
+          "direct_sqlite_ms": {
+            "load": 56.335105,
+            "direct_join_group": 3.770243
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114142,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 42745856,
+            "peak_rss": 65445888
+          },
+          "manifest": "1fccfa364fb957856f83b7115b31ca2714d521cb292e77fdaea12687c346e731"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 648.636528,
+            "import_v1": 110.487482,
+            "audit": 158.594987,
+            "join": 148.251693,
+            "query_request": 111.305432,
+            "export_sync": 317.863304,
+            "pipeline": 846.540625,
+            "cold": 1495.393534,
+            "build": 27.205255,
+            "sqlite_load": 35.779922,
+            "warm_compressed": 0.466811,
+            "warm_sqlite": 2.665267
+          },
+          "direct_sqlite_ms": {
+            "load": 24.10938,
+            "direct_join_group": 2.581733
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114139,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41918464,
+            "peak_rss": 65527808
+          },
+          "manifest": "8e944fc0b92dd78834631f0fbae32b1d01d73de25f7389529926fffca8ad62cb"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 563.466052,
+            "import_v1": 93.633209,
+            "audit": 129.748953,
+            "join": 142.734878,
+            "query_request": 107.062952,
+            "export_sync": 532.769751,
+            "pipeline": 1005.970554,
+            "cold": 1569.600198,
+            "build": 25.588391,
+            "sqlite_load": 36.207055,
+            "warm_compressed": 0.659287,
+            "warm_sqlite": 2.592369
+          },
+          "direct_sqlite_ms": {
+            "load": 35.915988,
+            "direct_join_group": 2.069645
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114139,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 42754048,
+            "peak_rss": 65564672
+          },
+          "manifest": "8e944fc0b92dd78834631f0fbae32b1d01d73de25f7389529926fffca8ad62cb"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 664.443882,
+            "import_v1": 107.445632,
+            "audit": 46.787722,
+            "join": 87.45403,
+            "query_request": 184.69796,
+            "export_sync": 409.515886,
+            "pipeline": 835.923685,
+            "cold": 1500.926023,
+            "build": 38.687777,
+            "sqlite_load": 59.892827,
+            "warm_compressed": 2.974024,
+            "warm_sqlite": 8.109508
+          },
+          "direct_sqlite_ms": {
+            "load": 54.866474,
+            "direct_join_group": 3.37029
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 114142,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 44937216,
+            "peak_rss": 67543040
+          },
+          "manifest": "1fccfa364fb957856f83b7115b31ca2714d521cb292e77fdaea12687c346e731"
+        }
+      ],
+      "selected": 4110,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          29320
+        ],
+        [
+          "Mon",
+          29410
+        ],
+        [
+          "Sat",
+          27430
+        ],
+        [
+          "Sun",
+          28410
+        ],
+        [
+          "Thu",
+          28940
+        ],
+        [
+          "Tue",
+          32080
+        ],
+        [
+          "Wed",
+          30550
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 5,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 537.677382,
+            "import_v1": 81.403608,
+            "import_v2": 123.466182,
+            "audit": 58.922452,
+            "join": 98.438967,
+            "query_request": 129.162701,
+            "export_sync": 336.138313,
+            "pipeline": 827.561136,
+            "cold": 1365.411945,
+            "build": 29.939159,
+            "sqlite_load": 44.60299,
+            "warm_compressed": 0.903738,
+            "warm_sqlite": 3.999524
+          },
+          "direct_sqlite_ms": {
+            "load": 48.115689,
+            "direct_join_group": 2.329952
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122781,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44822528,
+            "peak_rss": 72298496
+          },
+          "manifest": "a21ff0474f6a78a3ab5be715d42a7d136e67ba9831c4cc924e393c68225cd5cd"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 609.078371,
+            "import_v1": 123.225695,
+            "import_v2": 85.319404,
+            "audit": 141.952605,
+            "join": 219.125222,
+            "query_request": 278.824959,
+            "export_sync": 557.654186,
+            "pipeline": 1406.137973,
+            "cold": 2015.522498,
+            "build": 126.129326,
+            "sqlite_load": 84.868868,
+            "warm_compressed": 0.548523,
+            "warm_sqlite": 4.062838
+          },
+          "direct_sqlite_ms": {
+            "load": 38.01653,
+            "direct_join_group": 2.660441
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122778,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 42881024,
+            "peak_rss": 70647808
+          },
+          "manifest": "80bd53a2ed7e1b548f356c615ca312e1f519cb6863ac5e05ddee147fa38a16be"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 470.115059,
+            "import_v1": 161.360543,
+            "import_v2": 140.051074,
+            "audit": 192.9317,
+            "join": 309.677682,
+            "query_request": 139.858188,
+            "export_sync": 382.093267,
+            "pipeline": 1325.998604,
+            "cold": 1796.495969,
+            "build": 35.728805,
+            "sqlite_load": 53.364649,
+            "warm_compressed": 0.494552,
+            "warm_sqlite": 2.323402
+          },
+          "direct_sqlite_ms": {
+            "load": 36.401812,
+            "direct_join_group": 1.716172
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122778,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41877504,
+            "peak_rss": 69799936
+          },
+          "manifest": "80bd53a2ed7e1b548f356c615ca312e1f519cb6863ac5e05ddee147fa38a16be"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 704.612241,
+            "import_v1": 104.480332,
+            "import_v2": 108.340975,
+            "audit": 53.787805,
+            "join": 105.612876,
+            "query_request": 226.506935,
+            "export_sync": 387.951365,
+            "pipeline": 986.716103,
+            "cold": 1692.159134,
+            "build": 30.216009,
+            "sqlite_load": 118.104007,
+            "warm_compressed": 0.446471,
+            "warm_sqlite": 2.906675
+          },
+          "direct_sqlite_ms": {
+            "load": 55.079069,
+            "direct_join_group": 13.425727
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122781,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44748800,
+            "peak_rss": 72048640
+          },
+          "manifest": "a21ff0474f6a78a3ab5be715d42a7d136e67ba9831c4cc924e393c68225cd5cd"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 490.086329,
+            "import_v1": 104.9388,
+            "import_v2": 132.818847,
+            "audit": 55.593786,
+            "join": 93.11697,
+            "query_request": 152.475678,
+            "export_sync": 561.961647,
+            "pipeline": 1100.930626,
+            "cold": 1591.263591,
+            "build": 32.023986,
+            "sqlite_load": 59.425081,
+            "warm_compressed": 0.567604,
+            "warm_sqlite": 2.631571
+          },
+          "direct_sqlite_ms": {
+            "load": 74.52303,
+            "direct_join_group": 3.284271
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122781,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 40718336,
+            "peak_rss": 69324800
+          },
+          "manifest": "a21ff0474f6a78a3ab5be715d42a7d136e67ba9831c4cc924e393c68225cd5cd"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 408.774642,
+            "import_v1": 76.801807,
+            "import_v2": 89.944555,
+            "audit": 130.065164,
+            "join": 181.788905,
+            "query_request": 101.230283,
+            "export_sync": 315.527254,
+            "pipeline": 895.382805,
+            "cold": 1304.336984,
+            "build": 23.11215,
+            "sqlite_load": 39.918129,
+            "warm_compressed": 0.367997,
+            "warm_sqlite": 2.163025
+          },
+          "direct_sqlite_ms": {
+            "load": 33.037687,
+            "direct_join_group": 2.020352
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122778,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41750528,
+            "peak_rss": 69664768
+          },
+          "manifest": "80bd53a2ed7e1b548f356c615ca312e1f519cb6863ac5e05ddee147fa38a16be"
+        }
+      ],
+      "selected": 4110,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          29320
+        ],
+        [
+          "Mon",
+          29410
+        ],
+        [
+          "Sat",
+          27430
+        ],
+        [
+          "Sun",
+          28410
+        ],
+        [
+          "Thu",
+          28940
+        ],
+        [
+          "Tue",
+          32080
+        ],
+        [
+          "Wed",
+          30550
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 1,
+      "below": 13,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 557.374013,
+            "import_v1": 95.769758,
+            "audit": 41.368401,
+            "join": 78.350868,
+            "query_request": 140.711867,
+            "export_sync": 366.876982,
+            "pipeline": 723.10017,
+            "cold": 1280.90469,
+            "build": 25.711593,
+            "sqlite_load": 53.3107,
+            "warm_compressed": 0.485519,
+            "warm_sqlite": 4.517612
+          },
+          "direct_sqlite_ms": {
+            "load": 54.223897,
+            "direct_join_group": 6.204289
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 43978752,
+            "peak_rss": 67670016
+          },
+          "manifest": "423a85dfefa425c67bf1c216f6c4e096c33acb607f17dccd5f1354d5596683c2"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 856.288674,
+            "import_v1": 103.251047,
+            "audit": 102.144604,
+            "join": 217.092196,
+            "query_request": 164.780742,
+            "export_sync": 360.863485,
+            "pipeline": 948.156681,
+            "cold": 1804.869784,
+            "build": 36.385696,
+            "sqlite_load": 61.113407,
+            "warm_compressed": 0.469084,
+            "warm_sqlite": 3.850183
+          },
+          "direct_sqlite_ms": {
+            "load": 34.670682,
+            "direct_join_group": 4.305878
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41705472,
+            "peak_rss": 64786432
+          },
+          "manifest": "4f413cb616b1bfe1cb9aa4db3fbb698258a6fbea1ef18be049ed83a96a03a755"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 432.583257,
+            "import_v1": 96.854774,
+            "audit": 145.975653,
+            "join": 123.596618,
+            "query_request": 130.796271,
+            "export_sync": 296.732955,
+            "pipeline": 793.975209,
+            "cold": 1226.756619,
+            "build": 23.568358,
+            "sqlite_load": 48.055887,
+            "warm_compressed": 0.62147,
+            "warm_sqlite": 3.454547
+          },
+          "direct_sqlite_ms": {
+            "load": 32.559295,
+            "direct_join_group": 3.579231
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 44810240,
+            "peak_rss": 67543040
+          },
+          "manifest": "4f413cb616b1bfe1cb9aa4db3fbb698258a6fbea1ef18be049ed83a96a03a755"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 513.13507,
+            "import_v1": 93.634366,
+            "audit": 45.4082,
+            "join": 76.781523,
+            "query_request": 134.766902,
+            "export_sync": 459.589919,
+            "pipeline": 810.203222,
+            "cold": 1325.672018,
+            "build": 24.268311,
+            "sqlite_load": 34.825459,
+            "warm_compressed": 0.493874,
+            "warm_sqlite": 3.19164
+          },
+          "direct_sqlite_ms": {
+            "load": 39.749331,
+            "direct_join_group": 5.812952
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41791488,
+            "peak_rss": 64729088
+          },
+          "manifest": "423a85dfefa425c67bf1c216f6c4e096c33acb607f17dccd5f1354d5596683c2"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 783.178603,
+            "import_v1": 212.153253,
+            "audit": 59.611274,
+            "join": 124.989116,
+            "query_request": 217.588449,
+            "export_sync": 351.448065,
+            "pipeline": 965.817146,
+            "cold": 1749.217689,
+            "build": 63.978733,
+            "sqlite_load": 72.321776,
+            "warm_compressed": 1.603466,
+            "warm_sqlite": 4.772691
+          },
+          "direct_sqlite_ms": {
+            "load": 82.259515,
+            "direct_join_group": 7.591908
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41672704,
+            "peak_rss": 64409600
+          },
+          "manifest": "423a85dfefa425c67bf1c216f6c4e096c33acb607f17dccd5f1354d5596683c2"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 621.367523,
+            "import_v1": 109.435951,
+            "audit": 136.972986,
+            "join": 167.02645,
+            "query_request": 186.335414,
+            "export_sync": 478.703005,
+            "pipeline": 1078.495369,
+            "cold": 1700.241432,
+            "build": 29.059817,
+            "sqlite_load": 45.585397,
+            "warm_compressed": 0.488834,
+            "warm_sqlite": 8.757666
+          },
+          "direct_sqlite_ms": {
+            "load": 37.994394,
+            "direct_join_group": 7.893255
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113500,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41959424,
+            "peak_rss": 65118208
+          },
+          "manifest": "4f413cb616b1bfe1cb9aa4db3fbb698258a6fbea1ef18be049ed83a96a03a755"
+        }
+      ],
+      "selected": 10686,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          147790
+        ],
+        [
+          "Mon",
+          127150
+        ],
+        [
+          "Sat",
+          126980
+        ],
+        [
+          "Sun",
+          122560
+        ],
+        [
+          "Thu",
+          113940
+        ],
+        [
+          "Tue",
+          106190
+        ],
+        [
+          "Wed",
+          111050
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 13,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 426.109863,
+            "import_v1": 80.262656,
+            "import_v2": 89.389555,
+            "audit": 111.267946,
+            "join": 154.179936,
+            "query_request": 122.988155,
+            "export_sync": 359.234146,
+            "pipeline": 917.349284,
+            "cold": 1343.952277,
+            "build": 29.032085,
+            "sqlite_load": 44.831084,
+            "warm_compressed": 0.343559,
+            "warm_sqlite": 3.766731
+          },
+          "direct_sqlite_ms": {
+            "load": 26.944873,
+            "direct_join_group": 7.753624
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122137,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 42754048,
+            "peak_rss": 70709248
+          },
+          "manifest": "69ef6da2f036dcbec8c57d11e58e2c21fb7ca773cc9f32fc07d10477e399a0a7"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 322.783694,
+            "import_v1": 100.505479,
+            "import_v2": 92.159944,
+            "audit": 44.793624,
+            "join": 80.551259,
+            "query_request": 117.322671,
+            "export_sync": 285.568665,
+            "pipeline": 721.026567,
+            "cold": 1043.97849,
+            "build": 27.581266,
+            "sqlite_load": 37.346945,
+            "warm_compressed": 0.387764,
+            "warm_sqlite": 3.180983
+          },
+          "direct_sqlite_ms": {
+            "load": 28.549566,
+            "direct_join_group": 4.282347
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122139,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44814336,
+            "peak_rss": 72450048
+          },
+          "manifest": "79414f06f0ff54f4bd2eccb1cb7a66987c2e08859c762aa3e87e7f0c25f18b5b"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 350.467336,
+            "import_v1": 91.968377,
+            "import_v2": 143.52636,
+            "audit": 40.629579,
+            "join": 68.854396,
+            "query_request": 115.520266,
+            "export_sync": 307.733147,
+            "pipeline": 768.255608,
+            "cold": 1118.952943,
+            "build": 27.214598,
+            "sqlite_load": 38.972026,
+            "warm_compressed": 0.472185,
+            "warm_sqlite": 3.569228
+          },
+          "direct_sqlite_ms": {
+            "load": 31.632065,
+            "direct_join_group": 5.03745
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122139,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 41713664,
+            "peak_rss": 69488640
+          },
+          "manifest": "79414f06f0ff54f4bd2eccb1cb7a66987c2e08859c762aa3e87e7f0c25f18b5b"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 510.290395,
+            "import_v1": 80.413257,
+            "import_v2": 87.219587,
+            "audit": 138.886464,
+            "join": 202.91753,
+            "query_request": 182.785681,
+            "export_sync": 498.404306,
+            "pipeline": 1190.652152,
+            "cold": 1701.321505,
+            "build": 54.996698,
+            "sqlite_load": 54.283011,
+            "warm_compressed": 0.67205,
+            "warm_sqlite": 5.559509
+          },
+          "direct_sqlite_ms": {
+            "load": 75.850922,
+            "direct_join_group": 6.90473
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122137,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 44720128,
+            "peak_rss": 72593408
+          },
+          "manifest": "69ef6da2f036dcbec8c57d11e58e2c21fb7ca773cc9f32fc07d10477e399a0a7"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 615.314957,
+            "import_v1": 148.02571,
+            "import_v2": 162.079783,
+            "audit": 175.092089,
+            "join": 159.401396,
+            "query_request": 178.841018,
+            "export_sync": 461.495043,
+            "pipeline": 1285.127094,
+            "cold": 1900.673994,
+            "build": 42.534731,
+            "sqlite_load": 53.064764,
+            "warm_compressed": 1.075584,
+            "warm_sqlite": 5.102499
+          },
+          "direct_sqlite_ms": {
+            "load": 78.967717,
+            "direct_join_group": 7.672706
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122137,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 40730624,
+            "peak_rss": 69804032
+          },
+          "manifest": "69ef6da2f036dcbec8c57d11e58e2c21fb7ca773cc9f32fc07d10477e399a0a7"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 852.513983,
+            "import_v1": 109.538308,
+            "import_v2": 99.664347,
+            "audit": 51.282679,
+            "join": 115.856965,
+            "query_request": 197.269022,
+            "export_sync": 414.285343,
+            "pipeline": 987.920779,
+            "cold": 1840.612676,
+            "build": 38.67943,
+            "sqlite_load": 80.357981,
+            "warm_compressed": 1.14102,
+            "warm_sqlite": 4.365211
+          },
+          "direct_sqlite_ms": {
+            "load": 57.82833,
+            "direct_join_group": 3.384955
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122139,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 44855296,
+            "peak_rss": 72462336
+          },
+          "manifest": "79414f06f0ff54f4bd2eccb1cb7a66987c2e08859c762aa3e87e7f0c25f18b5b"
+        }
+      ],
+      "selected": 10686,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          147790
+        ],
+        [
+          "Mon",
+          127150
+        ],
+        [
+          "Sat",
+          126980
+        ],
+        [
+          "Sun",
+          122560
+        ],
+        [
+          "Thu",
+          113940
+        ],
+        [
+          "Tue",
+          106190
+        ],
+        [
+          "Wed",
+          111050
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 1,
+      "below": 24,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 471.628967,
+            "import_v1": 88.141301,
+            "audit": 137.517801,
+            "join": 151.348395,
+            "query_request": 140.901024,
+            "export_sync": 440.993974,
+            "pipeline": 958.9259,
+            "cold": 1433.429564,
+            "build": 28.022917,
+            "sqlite_load": 41.453875,
+            "warm_compressed": 0.583934,
+            "warm_sqlite": 5.967837
+          },
+          "direct_sqlite_ms": {
+            "load": 58.195523,
+            "direct_join_group": 8.971115
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41922560,
+            "peak_rss": 65638400
+          },
+          "manifest": "7fd93e443d121118051517dcca5476d8b23b879e4ee848b0e017a23f05d75a85"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 495.824558,
+            "import_v1": 96.043865,
+            "audit": 44.989786,
+            "join": 81.334743,
+            "query_request": 140.943793,
+            "export_sync": 317.37343,
+            "pipeline": 680.705966,
+            "cold": 1176.728197,
+            "build": 22.841364,
+            "sqlite_load": 40.683956,
+            "warm_compressed": 0.48638,
+            "warm_sqlite": 6.035407
+          },
+          "direct_sqlite_ms": {
+            "load": 27.102103,
+            "direct_join_group": 6.392987
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41926656,
+            "peak_rss": 65523712
+          },
+          "manifest": "26bec1c17ba2281d4a14a2b29c41508b169397ff61ab5a6c29cef7ba1ee610f0"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 435.723861,
+            "import_v1": 93.476387,
+            "audit": 50.350591,
+            "join": 87.849759,
+            "query_request": 164.609769,
+            "export_sync": 406.327178,
+            "pipeline": 802.635346,
+            "cold": 1238.610389,
+            "build": 30.709145,
+            "sqlite_load": 39.533853,
+            "warm_compressed": 0.703292,
+            "warm_sqlite": 6.763716
+          },
+          "direct_sqlite_ms": {
+            "load": 48.24337,
+            "direct_join_group": 8.664591
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41996288,
+            "peak_rss": 65609728
+          },
+          "manifest": "26bec1c17ba2281d4a14a2b29c41508b169397ff61ab5a6c29cef7ba1ee610f0"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 753.717978,
+            "import_v1": 106.828569,
+            "audit": 110.315848,
+            "join": 174.13296,
+            "query_request": 311.944765,
+            "export_sync": 581.116557,
+            "pipeline": 1285.265082,
+            "cold": 2039.384244,
+            "build": 51.540964,
+            "sqlite_load": 75.752556,
+            "warm_compressed": 0.653998,
+            "warm_sqlite": 16.002146
+          },
+          "direct_sqlite_ms": {
+            "load": 32.558894,
+            "direct_join_group": 12.253826
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 45125632,
+            "peak_rss": 68329472
+          },
+          "manifest": "7fd93e443d121118051517dcca5476d8b23b879e4ee848b0e017a23f05d75a85"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 662.297486,
+            "import_v1": 102.600704,
+            "audit": 124.259066,
+            "join": 261.797936,
+            "query_request": 153.841151,
+            "export_sync": 463.006334,
+            "pipeline": 1105.54469,
+            "cold": 1768.046238,
+            "build": 27.903891,
+            "sqlite_load": 35.640743,
+            "warm_compressed": 0.482014,
+            "warm_sqlite": 8.135758
+          },
+          "direct_sqlite_ms": {
+            "load": 46.456862,
+            "direct_join_group": 11.789329
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 43122688,
+            "peak_rss": 66482176
+          },
+          "manifest": "7fd93e443d121118051517dcca5476d8b23b879e4ee848b0e017a23f05d75a85"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 501.581406,
+            "import_v1": 117.704885,
+            "audit": 69.852308,
+            "join": 109.482483,
+            "query_request": 185.289409,
+            "export_sync": 302.5818,
+            "pipeline": 784.931657,
+            "cold": 1286.889898,
+            "build": 38.461297,
+            "sqlite_load": 54.057309,
+            "warm_compressed": 0.490754,
+            "warm_sqlite": 5.899196
+          },
+          "direct_sqlite_ms": {
+            "load": 52.163391,
+            "direct_join_group": 10.669619
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 115906,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96158,
+            "index_objects": 39176,
+            "idle_rss": 41877504,
+            "peak_rss": 65441792
+          },
+          "manifest": "26bec1c17ba2281d4a14a2b29c41508b169397ff61ab5a6c29cef7ba1ee610f0"
+        }
+      ],
+      "selected": 19735,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          297650
+        ],
+        [
+          "Mon",
+          309610
+        ],
+        [
+          "Sat",
+          290690
+        ],
+        [
+          "Sun",
+          259690
+        ],
+        [
+          "Thu",
+          260450
+        ],
+        [
+          "Tue",
+          250920
+        ],
+        [
+          "Wed",
+          259000
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 24,
+      "budget": 131072,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 767.553759,
+            "import_v1": 153.601631,
+            "import_v2": 137.020624,
+            "audit": 71.043999,
+            "join": 184.025241,
+            "query_request": 205.544132,
+            "export_sync": 445.116478,
+            "pipeline": 1196.380628,
+            "cold": 1964.656597,
+            "build": 49.759839,
+            "sqlite_load": 61.066301,
+            "warm_compressed": 0.501239,
+            "warm_sqlite": 7.703457
+          },
+          "direct_sqlite_ms": {
+            "load": 30.011962,
+            "direct_join_group": 8.83235
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124544,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 42029056,
+            "peak_rss": 70627328
+          },
+          "manifest": "0311ba1f12401fc9d2315c8e3a3c71fca26573f13a5cf1a49c15befc3cc635a8"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 665.581185,
+            "import_v1": 115.95165,
+            "import_v2": 113.977249,
+            "audit": 136.487713,
+            "join": 175.392996,
+            "query_request": 152.849052,
+            "export_sync": 492.397017,
+            "pipeline": 1187.082677,
+            "cold": 1853.040728,
+            "build": 28.698526,
+            "sqlite_load": 50.892293,
+            "warm_compressed": 0.480929,
+            "warm_sqlite": 5.522411
+          },
+          "direct_sqlite_ms": {
+            "load": 52.722181,
+            "direct_join_group": 11.872642
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124542,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 41709568,
+            "peak_rss": 70389760
+          },
+          "manifest": "e42affc1407889e59524aee7e26542c119b9145cd04acf27c9756cacc6705be5"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 913.011486,
+            "import_v1": 109.348155,
+            "import_v2": 150.874457,
+            "audit": 257.836544,
+            "join": 297.579967,
+            "query_request": 151.366303,
+            "export_sync": 617.015199,
+            "pipeline": 1584.046503,
+            "cold": 2497.245675,
+            "build": 25.514092,
+            "sqlite_load": 52.491551,
+            "warm_compressed": 0.463756,
+            "warm_sqlite": 6.961648
+          },
+          "direct_sqlite_ms": {
+            "load": 36.668554,
+            "direct_join_group": 8.622739
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124542,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 45027328,
+            "peak_rss": 73261056
+          },
+          "manifest": "e42affc1407889e59524aee7e26542c119b9145cd04acf27c9756cacc6705be5"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 706.310991,
+            "import_v1": 103.266559,
+            "import_v2": 103.779662,
+            "audit": 59.429629,
+            "join": 170.61118,
+            "query_request": 235.052174,
+            "export_sync": 490.507631,
+            "pipeline": 1162.690508,
+            "cold": 1869.864345,
+            "build": 55.291849,
+            "sqlite_load": 74.876671,
+            "warm_compressed": 0.699769,
+            "warm_sqlite": 6.803088
+          },
+          "direct_sqlite_ms": {
+            "load": 49.928717,
+            "direct_join_group": 10.041815
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124544,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 41648128,
+            "peak_rss": 70332416
+          },
+          "manifest": "0311ba1f12401fc9d2315c8e3a3c71fca26573f13a5cf1a49c15befc3cc635a8"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 642.176664,
+            "import_v1": 83.722063,
+            "import_v2": 105.41625,
+            "audit": 53.477626,
+            "join": 82.678584,
+            "query_request": 345.327569,
+            "export_sync": 358.519573,
+            "pipeline": 1029.165651,
+            "cold": 1671.530559,
+            "build": 129.339372,
+            "sqlite_load": 71.031021,
+            "warm_compressed": 0.81057,
+            "warm_sqlite": 10.110526
+          },
+          "direct_sqlite_ms": {
+            "load": 49.179295,
+            "direct_join_group": 9.92816
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124544,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": 96150,
+            "index_objects": 39176,
+            "idle_rss": 43798528,
+            "peak_rss": 73027584
+          },
+          "manifest": "0311ba1f12401fc9d2315c8e3a3c71fca26573f13a5cf1a49c15befc3cc635a8"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 750.329802,
+            "import_v1": 139.239091,
+            "import_v2": 111.857195,
+            "audit": 227.370137,
+            "join": 212.417168,
+            "query_request": 218.341406,
+            "export_sync": 613.618856,
+            "pipeline": 1522.870362,
+            "cold": 2273.428673,
+            "build": 44.61691,
+            "sqlite_load": 65.392972,
+            "warm_compressed": 0.900192,
+            "warm_sqlite": 8.79105
+          },
+          "direct_sqlite_ms": {
+            "load": 55.912687,
+            "direct_join_group": 10.326693
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 124542,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 37099,
+            "logical_total": 123765,
+            "reserved": 52584,
+            "data_objects": null,
+            "index_objects": 39176,
+            "idle_rss": 43900928,
+            "peak_rss": 73232384
+          },
+          "manifest": "e42affc1407889e59524aee7e26542c119b9145cd04acf27c9756cacc6705be5"
+        }
+      ],
+      "selected": 19735,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          297650
+        ],
+        [
+          "Mon",
+          309610
+        ],
+        [
+          "Sat",
+          290690
+        ],
+        [
+          "Sun",
+          259690
+        ],
+        [
+          "Thu",
+          260450
+        ],
+        [
+          "Tue",
+          250920
+        ],
+        [
+          "Wed",
+          259000
+        ]
+      ],
+      "trace": [
+        "vector",
+        "bits",
+        "bits",
+        "bits",
+        "bits"
+      ]
+    },
+    {
+      "revision": 1,
+      "below": 13,
+      "budget": 0,
+      "samples": [
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 903.927134,
+            "import_v1": 127.23262,
+            "audit": 46.858939,
+            "join": 84.538263,
+            "query_request": 143.955096,
+            "export_sync": 335.028023,
+            "pipeline": 737.635252,
+            "cold": 1642.506497,
+            "build": 33.913647,
+            "sqlite_load": 48.899482,
+            "warm_compressed": 0.632925,
+            "warm_sqlite": 4.171962
+          },
+          "direct_sqlite_ms": {
+            "load": 45.959193,
+            "direct_join_group": 4.707284
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113423,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96102,
+            "index_objects": 0,
+            "idle_rss": 44851200,
+            "peak_rss": 67248128
+          },
+          "manifest": "0830f07b9c79f4ba8f0d37fcc803466a0bb34010be4db912e37eec3f99465a24"
+        },
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 491.784144,
+            "import_v1": 100.117626,
+            "audit": 125.55035,
+            "join": 206.760845,
+            "query_request": 157.69519,
+            "export_sync": 413.580514,
+            "pipeline": 1003.727208,
+            "cold": 1497.222254,
+            "build": 37.067518,
+            "sqlite_load": 45.675007,
+            "warm_compressed": 0.72474,
+            "warm_sqlite": 4.870543
+          },
+          "direct_sqlite_ms": {
+            "load": 47.686865,
+            "direct_join_group": 9.019341
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113425,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 45043712,
+            "peak_rss": 67788800
+          },
+          "manifest": "a9b5410d2677ae9cf72eda9adfad78417f026e4ca40519ce642a48d7009a25a7"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 585.713613,
+            "import_v1": 157.826084,
+            "audit": 111.057908,
+            "join": 175.6429,
+            "query_request": 224.044291,
+            "export_sync": 412.510694,
+            "pipeline": 1081.113434,
+            "cold": 1667.015973,
+            "build": 47.166781,
+            "sqlite_load": 49.050665,
+            "warm_compressed": 1.174188,
+            "warm_sqlite": 4.229846
+          },
+          "direct_sqlite_ms": {
+            "load": 44.254515,
+            "direct_join_group": 5.694508
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113425,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 43782144,
+            "peak_rss": 67633152
+          },
+          "manifest": "a9b5410d2677ae9cf72eda9adfad78417f026e4ca40519ce642a48d7009a25a7"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 621.889654,
+            "import_v1": 121.237625,
+            "audit": 56.67478,
+            "join": 95.39729,
+            "query_request": 146.269819,
+            "export_sync": 387.508436,
+            "pipeline": 807.10962,
+            "cold": 1429.200128,
+            "build": 33.715538,
+            "sqlite_load": 46.533113,
+            "warm_compressed": 0.453543,
+            "warm_sqlite": 3.7271
+          },
+          "direct_sqlite_ms": {
+            "load": 54.194814,
+            "direct_join_group": 5.918088
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113423,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96102,
+            "index_objects": 0,
+            "idle_rss": 44724224,
+            "peak_rss": 67325952
+          },
+          "manifest": "0830f07b9c79f4ba8f0d37fcc803466a0bb34010be4db912e37eec3f99465a24"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 600.150533,
+            "import_v1": 100.347693,
+            "audit": 44.924,
+            "join": 78.251408,
+            "query_request": 169.3116,
+            "export_sync": 321.180483,
+            "pipeline": 714.036234,
+            "cold": 1314.473451,
+            "build": 44.264055,
+            "sqlite_load": 57.353212,
+            "warm_compressed": 0.775515,
+            "warm_sqlite": 4.384113
+          },
+          "direct_sqlite_ms": {
+            "load": 41.434839,
+            "direct_join_group": 4.72074
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113423,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96102,
+            "index_objects": 0,
+            "idle_rss": 41861120,
+            "peak_rss": 63664128
+          },
+          "manifest": "0830f07b9c79f4ba8f0d37fcc803466a0bb34010be4db912e37eec3f99465a24"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 657.744876,
+            "import_v1": 112.993923,
+            "audit": 114.690401,
+            "join": 174.616619,
+            "query_request": 156.60674,
+            "export_sync": 477.016943,
+            "pipeline": 1035.946368,
+            "cold": 1693.907503,
+            "build": 33.769914,
+            "sqlite_load": 47.133118,
+            "warm_compressed": 0.638143,
+            "warm_sqlite": 4.133377
+          },
+          "direct_sqlite_ms": {
+            "load": 35.75137,
+            "direct_join_group": 4.233415
+          },
+          "bytes": {
+            "inputs": 390513,
+            "joined": 921314,
+            "zip": 113425,
+            "catalog": 1216512,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 44818432,
+            "peak_rss": 67657728
+          },
+          "manifest": "a9b5410d2677ae9cf72eda9adfad78417f026e4ca40519ce642a48d7009a25a7"
+        }
+      ],
+      "selected": 10686,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          147790
+        ],
+        [
+          "Mon",
+          127150
+        ],
+        [
+          "Sat",
+          126980
+        ],
+        [
+          "Sun",
+          122560
+        ],
+        [
+          "Thu",
+          113940
+        ],
+        [
+          "Tue",
+          106190
+        ],
+        [
+          "Wed",
+          111050
+        ]
+      ],
+      "trace": [
+        "vector",
+        "vector",
+        "vector",
+        "vector",
+        "vector"
+      ]
+    },
+    {
+      "revision": 2,
+      "below": 13,
+      "budget": 0,
+      "samples": [
+        {
+          "build": "baseline",
+          "trial": 1,
+          "ms": {
+            "startup": 570.674437,
+            "import_v1": 110.396246,
+            "import_v2": 100.5511,
+            "audit": 139.894358,
+            "join": 220.811811,
+            "query_request": 179.392424,
+            "export_sync": 461.982921,
+            "pipeline": 1213.055789,
+            "cold": 1784.276023,
+            "build": 62.378272,
+            "sqlite_load": 50.275149,
+            "warm_compressed": 0.488883,
+            "warm_sqlite": 4.316958
+          },
+          "direct_sqlite_ms": {
+            "load": 71.32124,
+            "direct_join_group": 6.332006
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122060,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 41836544,
+            "peak_rss": 68677632
+          },
+          "manifest": "1ba751e4e17760f7304ae3186a74df623838cbb74bcc67ebfb79bdd92b4ed946"
+        },
+        {
+          "build": "candidate",
+          "trial": 1,
+          "ms": {
+            "startup": 670.028631,
+            "import_v1": 85.196544,
+            "import_v2": 103.771843,
+            "audit": 62.653433,
+            "join": 88.386207,
+            "query_request": 147.480121,
+            "export_sync": 405.266113,
+            "pipeline": 892.779579,
+            "cold": 1563.1065,
+            "build": 27.603588,
+            "sqlite_load": 58.971067,
+            "warm_compressed": 0.488011,
+            "warm_sqlite": 3.810649
+          },
+          "direct_sqlite_ms": {
+            "load": 52.350084,
+            "direct_join_group": 8.450405
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122059,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96094,
+            "index_objects": 0,
+            "idle_rss": 45019136,
+            "peak_rss": 72540160
+          },
+          "manifest": "6a0a5d677c2febee21e52eaf9328f317819674152618fb3e5c3bbf635e4304b5"
+        },
+        {
+          "build": "candidate",
+          "trial": 2,
+          "ms": {
+            "startup": 523.287986,
+            "import_v1": 114.294355,
+            "import_v2": 183.857753,
+            "audit": 58.13385,
+            "join": 94.159442,
+            "query_request": 143.769464,
+            "export_sync": 409.617758,
+            "pipeline": 1003.859681,
+            "cold": 1527.468852,
+            "build": 28.152725,
+            "sqlite_load": 49.707035,
+            "warm_compressed": 0.507049,
+            "warm_sqlite": 4.357488
+          },
+          "direct_sqlite_ms": {
+            "load": 57.373987,
+            "direct_join_group": 6.216936
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122059,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96094,
+            "index_objects": 0,
+            "idle_rss": 44822528,
+            "peak_rss": 72232960
+          },
+          "manifest": "6a0a5d677c2febee21e52eaf9328f317819674152618fb3e5c3bbf635e4304b5"
+        },
+        {
+          "build": "baseline",
+          "trial": 2,
+          "ms": {
+            "startup": 545.645825,
+            "import_v1": 127.952772,
+            "import_v2": 121.779684,
+            "audit": 246.395936,
+            "join": 213.016213,
+            "query_request": 142.933271,
+            "export_sync": 367.620411,
+            "pipeline": 1219.722436,
+            "cold": 1765.745172,
+            "build": 27.10594,
+            "sqlite_load": 46.995404,
+            "warm_compressed": 0.538288,
+            "warm_sqlite": 3.613507
+          },
+          "direct_sqlite_ms": {
+            "load": 47.661915,
+            "direct_join_group": 10.770542
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122060,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 44957696,
+            "peak_rss": 72437760
+          },
+          "manifest": "1ba751e4e17760f7304ae3186a74df623838cbb74bcc67ebfb79bdd92b4ed946"
+        },
+        {
+          "build": "baseline",
+          "trial": 3,
+          "ms": {
+            "startup": 469.307938,
+            "import_v1": 87.546072,
+            "import_v2": 85.60153,
+            "audit": 158.587397,
+            "join": 220.802314,
+            "query_request": 163.453357,
+            "export_sync": 507.426466,
+            "pipeline": 1223.443174,
+            "cold": 1692.949345,
+            "build": 46.305668,
+            "sqlite_load": 52.256094,
+            "warm_compressed": 0.511768,
+            "warm_sqlite": 3.63734
+          },
+          "direct_sqlite_ms": {
+            "load": 44.305394,
+            "direct_join_group": 4.851919
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122060,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": null,
+            "index_objects": 0,
+            "idle_rss": 41684992,
+            "peak_rss": 68558848
+          },
+          "manifest": "1ba751e4e17760f7304ae3186a74df623838cbb74bcc67ebfb79bdd92b4ed946"
+        },
+        {
+          "build": "candidate",
+          "trial": 3,
+          "ms": {
+            "startup": 524.434765,
+            "import_v1": 150.686347,
+            "import_v2": 118.060536,
+            "audit": 55.029123,
+            "join": 130.430078,
+            "query_request": 228.446441,
+            "export_sync": 363.008583,
+            "pipeline": 1045.691093,
+            "cold": 1570.73463,
+            "build": 44.780157,
+            "sqlite_load": 61.129532,
+            "warm_compressed": 0.727778,
+            "warm_sqlite": 3.768033
+          },
+          "direct_sqlite_ms": {
+            "load": 40.143518,
+            "direct_join_group": 11.470805
+          },
+          "bytes": {
+            "inputs": 457772,
+            "joined": 1106718,
+            "zip": 122059,
+            "catalog": 1675264,
+            "data": 86666,
+            "index": 0,
+            "logical_total": 86666,
+            "reserved": 0,
+            "data_objects": 96094,
+            "index_objects": 0,
+            "idle_rss": 43937792,
+            "peak_rss": 72491008
+          },
+          "manifest": "6a0a5d677c2febee21e52eaf9328f317819674152618fb3e5c3bbf635e4304b5"
+        }
+      ],
+      "selected": 10686,
+      "rows": 19735,
+      "groups": [
+        [
+          "Fri",
+          147790
+        ],
+        [
+          "Mon",
+          127150
+        ],
+        [
+          "Sat",
+          126980
+        ],
+        [
+          "Sun",
+          122560
+        ],
+        [
+          "Thu",
+          113940
+        ],
+        [
+          "Tue",
+          106190
+        ],
+        [
+          "Wed",
+          111050
+        ]
+      ],
+      "trace": [
+        "vector",
+        "vector",
+        "vector",
+        "vector",
+        "vector"
+      ]
+    }
+  ]
+}

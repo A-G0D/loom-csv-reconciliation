@@ -15,6 +15,12 @@ python service.py
 
 Open [127.0.0.1:8768](http://127.0.0.1:8768/). Use `--port 8769` for a busy port and `--db /path/to/catalog.sqlite` for a separate workspace. Stop with Ctrl+C. The only runtime dependency outside Python is NumPy. No network access is needed after installation.
 
+## What changed in this milestone
+
+Repeated profiling now reuses the last two successfully validated profiles by SHA-256 of the original bytes. Each lookup still hashes the complete input. The process keeps small serialized summaries, and the cache retains no raw records. Each use gets an independent object. Replay still reads the pinned originals, rebuilds the join and query, checks SQLite and verifies every output. See the [end-to-end benchmark](evidence/PIPELINE.md) for cold startup, import through synced ZIP, measured peak service memory and paired comparisons against the previous build.
+
+**Storage and build costs** reports both the logical size of projected data plus indexes and estimated Python/NumPy object sizes. The latter counts distinct reachable base objects with sys.getsizeof, including owned array storage. Index objects are charged separately and can share references. Neither is the full working set.
+
 ## A first run
 
 The initial view joins 17,379 hourly records to 731 calendar dates. The 2012 filter keeps 8,734 rows. Look for Friday with **305,784 rides** in both columns. At 128 KiB, two blocks are skipped and three use bitmap sums. Change the index budget to zero and run again. The same groups use vector reductions. Compare the build costs and warm timings separately.
@@ -44,7 +50,7 @@ Use this release with the two originals in fact, lookup order.
 python workflow.py run.zip facts.csv lookup.csv
 ```
 
-Verification reconstructs all seven entries and prints the manifest SHA-256. Compare it with **Run fingerprint**. Timing observations are excluded because they vary. Input bytes, code and data notices must match. ZIP compression may vary by implementation. SHA-256 here checks consistency. An actor who can rewrite an archive and its expected fingerprint can replace both.
+Verification reconstructs all seven entries and prints the manifest SHA-256. Compare it with **Run fingerprint**. Timing observations are excluded because they vary. Input bytes and notices must match. Newly recorded runs pin the current seven processing modules. Replay also recognizes the exact code fingerprint set from ae3e0e2. For such receipts it reruns the current implementation and accepts the prior identity only when the reconstructed manifest with those original fingerprints matches the expected digest. No archived code is executed. ZIP compression may vary by implementation. SHA-256 here checks consistency. An actor who can rewrite an archive and its expected fingerprint can replace both.
 
 ## Behavior and limits
 
