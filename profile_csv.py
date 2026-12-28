@@ -1,17 +1,13 @@
 """One-pass CSV profiling and deterministic discovery features."""
 
 import csv
-import datetime as dt
+from storage import INTEGER, MAX_INT
 import hashlib
 import io
 import json
 import re
 
 MAX_CSV = 4 * 1024 * 1024
-TYPES = {"empty", "boolean", "integer", "decimal", "date", "datetime", "text"}
-NUMBER = {"integer", "decimal"}
-
-
 class Invalid(ValueError):
     pass
 
@@ -42,21 +38,8 @@ def schema_hash(columns):
 
 
 def infer(value):
-    if value.lower() in ("true", "false"):
-        return "boolean"
-    if re.fullmatch(r"[+-]?(0|[1-9][0-9]*)", value):
+    if INTEGER.fullmatch(value) and abs(int(value)) <= MAX_INT:
         return "integer"
-    if re.fullmatch(
-        r"[+-]?(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)",
-        value,
-    ):
-        return "decimal"
-    if re.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
-        try:
-            dt.datetime.fromisoformat(value)
-            return "date" if len(value) == 10 else "datetime"
-        except ValueError:
-            pass
     return "text"
 
 
@@ -69,8 +52,8 @@ def profile(data):
     )
     try:
         names = next(reader, [])
-        require(1 <= len(names) <= 128, "Expected 1–128 column names.")
-        names = [label(n) for n in names]
+        require(1 <= len(names) <= 16, "Expected 1–16 column names.")
+        names = [label(n, 72) for n in names]
         require(
             len(set(n.casefold() for n in names)) == len(names),
             "Duplicate column names.",
@@ -91,8 +74,7 @@ def profile(data):
                 "Too many rows or cells.",
             )
             for col, seen, value in zip(columns, unique, row):
-                value = value.strip()
-                if value in ("", "NA"):
+                if not value:
                     col["nulls"] += 1
                     continue
                 seen.add(value)
@@ -100,7 +82,7 @@ def profile(data):
                 if old == "empty":
                     col["type"] = new
                 elif old != new:
-                    col["type"] = "decimal" if {old, new} == NUMBER else "text"
+                    col["type"] = "text"
     except csv.Error as err:
         raise Invalid(f"Invalid CSV near line {reader.line_num}.") from err
     require(rows, "Include at least one data row.")
@@ -143,9 +125,6 @@ average avg mean"""
 ALIASES = {
     alias: line.split()[0] for line in GROUPS.splitlines() for alias in line.split()
 }
-UNITS = set("m mm cm km c f k kg g mg l s ms h knots mph kph psu pct".split())
-
-
 def words(text):
     return re.findall(r"[^\W_]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", text).lower())
 
@@ -154,34 +133,10 @@ def concept(word):
     return ALIASES.get(word, word)
 
 
-def tokens(name):
-    return {concept(w) for w in words(name)} - UNITS
-
-
 def search_terms(query):
     keys = words(query)
     require(0 < len(keys) <= 16, "Use 1–16 search terms.")
     return " AND ".join(f'("{w}"* OR "{concept(w)}")' for w in keys)
-
-
-def score(a, b, rows_a, rows_b):
-    left, right = tokens(a["name"]), tokens(b["name"])
-    overlap = left & right
-    if not overlap:
-        return None
-    types = {a["type"], b["type"]}
-    compatible = "empty" not in types and (len(types) == 1 or types <= NUMBER)
-    ua, ub = (set(words(c["name"])) & UNITS for c in (a, b))
-    conflict = bool(ua and ub and ua != ub)
-    score = 70 * len(overlap) / len(left | right) + 20 * compatible
-    for key in ("distinct", "nulls"):
-        score += 5 * (1 - abs(a[key] / rows_a - b[key] / rows_b))
-    return dict(
-        score=round(score - 20 * conflict),
-        concepts=sorted(overlap),
-        compatible=compatible,
-        unit_warning=conflict,
-    )
 
 
 def changes(before, after):
