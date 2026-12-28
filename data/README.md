@@ -24,3 +24,17 @@ Loom further projects bikes.csv into hourly rentals and one record per date.
 The demo joins these tables and aggregates the result. In a run export, this
 notice concerns only the bundled sample or derivations thereof. Other imported
 datasets remain subject to their own rights and attribution requirements.
+
+## Seoul benchmark
+
+[S. Easwaramoorthy (2020), Seoul Bike Sharing Demand, UCI Machine Learning Repository](https://doi.org/10.24432/C5F62R).
+[UCI's record](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand)
+lists [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+Keep this attribution with further adaptations and identify modifications.
+No endorsement is implied.
+
+We selected Date, Hour, Rented Bike Count and Seasons, renamed the columns and
+converted to UTF-8 and LF. We retained every source record in order. The benchmark
+splits seasons from facts, rejoins by date and computes filtered sums. Rebuild
+with `python data/seoul.py /path/to/seoul.zip` using the [original archive](https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip).
+The script checks the archive digest before reading the CSV.
