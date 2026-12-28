@@ -1,13 +1,16 @@
 """One-pass CSV profiling and deterministic discovery features."""
 
 import csv
-from storage import INTEGER, MAX_INT
 import hashlib
 import io
 import json
 import re
 
+from storage import INTEGER, MAX_INT
+
 MAX_CSV = 4 * 1024 * 1024
+
+
 class Invalid(ValueError):
     pass
 
