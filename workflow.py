@@ -1,4 +1,5 @@
 """One immutable input pair, one audited relation, one reproducible query."""
+import csv
 import io
 import json
 from contextlib import closing
