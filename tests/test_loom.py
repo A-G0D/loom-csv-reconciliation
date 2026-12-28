@@ -91,6 +91,17 @@ class Workflow(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay(self.db, digest)
 
+    def test_group_membership(self):
+        q = dict(Q, filters=[['units', '>', '1']])
+        recipe = dict(self.recipe, query=q)
+        result = execute(self.relation, recipe)
+        self.assertEqual(result['data'], [[None,4],['West',2]])
+        self.assertEqual(result['selected'], {1:2, 3:1})
+        payload = artifacts(self.relation, recipe, result)[1]
+        self.assertEqual(payload['parents.csv'], csv_bytes([
+            ['facts_row','lookup_row','result_row'],[1,2,2],[2,2,None],
+            [3,None,1],[4,4,None],[5,None,None]]))
+
     def test_safe_int(self):
         raw = [b'key,units\nx,1000000000000\n'+b'x,1000000000000\n'*9999, b'code,zone\nx,A\n']
         spec = make(raw, choices=[])

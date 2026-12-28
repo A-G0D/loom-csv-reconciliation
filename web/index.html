@@ -1,43 +1,106 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loom · Data workbench</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
-<script src="/app.js" defer></script>
-</head>
-<body>
-<header><div class="wrap bar">
-<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 9 16 2l14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7"/></svg>Loom</div>
-<nav><button id="workspace" aria-current="page">Workbench</button><button id="catalog">Catalog</button><button id="history">Run history</button></nav>
-<div class="local"><i></i> Local CPU</div><button id="import">＋ Import CSV</button>
-</div></header>
-<main class="wrap">
-<div id="status" role="status" hidden></div>
-<section id="work">
-<div id="summary"></div>
-<div id="joinPanel" hidden></div>
-<div id="analysis" hidden>
-<aside class="card"><h2>Query</h2><div class="fields">
-<label>Aggregate<select id="op"><option value="sum">Sum</option><option value="count">Count rows</option><option value="min">Minimum</option><option value="max">Maximum</option></select></label>
-<label>Measure<select id="metric"></select></label>
-<label>Group by<select id="group"></select></label>
-<hr>
-<label>Filter<select id="filter"></select></label>
-<div class="split"><select aria-label="Comparison" id="test"></select><input aria-label="Filter value" id="value" placeholder="Value"></div>
-<hr>
-<label>Index budget<select id="budget"><option value="0">0 KiB · Off</option><option value="8192">8 KiB</option><option value="32768">32 KiB</option><option value="131072" selected>128 KiB</option><option value="1048576">1 MiB</option><option value="8388608">8 MiB</option></select></label>
-<button id="run" class="primary">Run query <span>→</span></button>
-</div></aside>
-<div class="output"><div id="result"></div><div id="lineage"></div></div>
-</div>
-</section>
-<section id="library" hidden>
-<div class="lead"><h1>Catalog</h1><div class="pair"><input id="search" type="search" placeholder="Find a table or column" aria-label="Search catalog"><button id="find">Search</button></div></div>
-<div id="tables" class="card"></div></section>
-<section id="runs" hidden></section>
-<footer>Local SQLite catalog · Original CSVs stay in this workspace. Import only data you have permission to use.
-<br>Demo adapted from H. Fanaee-T, Bike Sharing (2013), UCI, doi.org/10.24432/C5W894 · CC BY 4.0</footer>
-</main>
-<dialog id="modal"><form method="dialog"><button aria-label="Close" class="close">×</button></form><div id="dialogBody"></div><div role="alert" id="warning"></div></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loom · Data workbench</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg
+            width="33"
+            height="33"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <path d="M2 9 16 2l14 7-14 7zM2 16l14 7 14-7M2 23l14 7 14-7" /></svg
+          >Loom
+        </div>
+        <nav>
+          <button id="workspace" aria-current="page">Workbench</button
+          ><button id="catalog">Catalog</button><button id="history">Run history</button>
+        </nav>
+        <div class="local"><i></i> Local CPU</div>
+        <button id="import">＋ Import CSV</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="status" role="status" hidden></div>
+      <section id="work">
+        <div id="summary"></div>
+        <div id="joinPanel" hidden></div>
+        <div id="analysis" hidden>
+          <aside class="card">
+            <h2>Query</h2>
+            <div class="fields">
+              <label
+                >Aggregate<select id="op">
+                  <option value="sum">Sum</option>
+                  <option value="count">Count rows</option>
+                  <option value="min">Minimum</option>
+                  <option value="max">Maximum</option>
+                </select></label
+              >
+              <label>Measure<select id="metric"></select></label>
+              <label>Group by<select id="group"></select></label>
+              <hr />
+              <label>Filter<select id="filter"></select></label>
+              <div class="split">
+                <select aria-label="Comparison" id="test"></select
+                ><input aria-label="Filter value" id="value" placeholder="Value" />
+              </div>
+              <hr />
+              <label
+                >Index budget<select id="budget">
+                  <option value="0">0 KiB · Off</option>
+                  <option value="8192">8 KiB</option>
+                  <option value="32768">32 KiB</option>
+                  <option value="131072" selected>128 KiB</option>
+                  <option value="1048576">1 MiB</option>
+                  <option value="8388608">8 MiB</option>
+                </select></label
+              >
+              <button id="run" class="primary">Run query <span>→</span></button>
+            </div>
+          </aside>
+          <div class="output">
+            <div id="result"></div>
+            <div id="lineage"></div>
+          </div>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <div class="lead">
+          <h1>Catalog</h1>
+          <div class="pair">
+            <input
+              id="search"
+              type="search"
+              placeholder="Find a table or column"
+              aria-label="Search catalog"
+            /><button id="find">Search</button>
+          </div>
+        </div>
+        <div id="tables" class="card"></div>
+      </section>
+      <section id="runs" hidden></section>
+      <footer>
+        Local SQLite catalog · Original CSVs stay in this workspace. Import only data you have
+        permission to use. <br />Demo adapted from H. Fanaee-T, Bike Sharing (2013), UCI,
+        doi.org/10.24432/C5W894 · CC BY 4.0
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+      <div id="dialogBody"></div>
+      <div role="alert" id="warning"></div>
+    </dialog>
+  </body>
+</html>

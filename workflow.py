@@ -66,6 +66,26 @@ def measure(fn):
     return value, (perf_counter_ns() - start)/1e6
 
 
+def membership(db, types, q, groups, expected):
+    """Map each selected joined row to its one-based aggregate result row."""
+    names = {name: f'c{i}' for i, name in enumerate(types)}
+    field = names[q['group']] if q.get('group') else 'NULL'
+    sql = f'SELECT rowid, {field} FROM t'
+    args = []
+    for column, test, value in q.get('filters', []):
+        expr = {'null': 'IS NULL', 'present': 'IS NOT NULL'}.get(test)
+        if expr is None:
+            # All identifiers and operators have passed engine.validate.
+            expr = test + ' ?'
+            args.append(value)
+        sql += f' WHERE {names[column]} {expr}'
+    indexes = {k: i for i, (k, _) in enumerate(groups, 1)}
+    selected = dict(db.execute(sql + ' ORDER BY rowid', args))
+    require(len(selected) == expected and set(selected.values()) <= indexes.keys(),
+            'Selected rows failed SQL verification.')
+    return {row: indexes[group] for row, group in selected.items()}
+
+
 def execute(relation, recipe, repeats=5):
     require(set(recipe) == {'format', 'spec', 'query', 'budget'} and recipe['format'] == FORMAT,
             'Unknown recipe format.')
@@ -93,24 +113,30 @@ def execute(relation, recipe, repeats=5):
 
             for run in ((compressed, native) if i % 2 else (native, compressed)):
                 run()
+        selected = membership(db, types, q, baseline, plan['matched'])
     stats = table.describe()
     footprint = sum(storage.index_footprint(c) for b in table.blocks for c in b.values())
     timings = dict(build=build, load=load, compressed=median(cpu), sqlite=median(sql),
                    repeats=repeats, indexObjects=footprint)
-    return dict(plan=plan, data=actual['data'], reference=baseline, storage=stats, timing=timings)
+    return dict(plan=plan, data=actual['data'], reference=baseline, storage=stats, timing=timings, selected=selected)
 
 
 def artifacts(relation, recipe, result):
     q = recipe['query']
+    parents = [['facts_row', 'lookup_row', 'result_row']]
+    parents.extend([a, b, result['selected'].get(i)]
+                   for i, (a, b) in enumerate(relation['pairs'], 1))
     payload = {
         'joined.csv': relation['csv'],
-        'parents.csv': csv_bytes([['facts_row', 'lookup_row'], *relation['pairs']]),
+        'parents.csv': csv_bytes(parents),
         'exceptions.csv': csv_bytes([['source', 'row', 'reason'], *relation['exceptions']]),
         'results.csv': csv_bytes([[q.get('group') or 'group', q['op']], *result['data']]),
         'reference.json': canonical(result['reference']),
         'NOTICE.md': (ROOT/'data/README.md').read_bytes(),
     }
-    manifest = dict(recipe=recipe, audit=relation['audit'], inputs=relation['profiles'],
+    components = ('catalog', 'profile_csv', 'reconcile', 'storage', 'engine', 'reference', 'workflow')
+    code = {name+'.py': sha((ROOT/(name+'.py')).read_bytes()) for name in components}
+    manifest = dict(code=code, recipe=recipe, audit=relation['audit'], inputs=relation['profiles'],
                     types=relation['types'], storage=result['storage'], plan=result['plan'],
                     hashes={k: sha(v) for k, v in payload.items()})
     payload['manifest.json'] = canonical(manifest)

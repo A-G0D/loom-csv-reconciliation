@@ -20,7 +20,7 @@ def view(relation):
 
 def display(result):
     # JS Number cannot represent all exact signed 64-bit aggregates.
-    out = result.copy()
+    out = {k: v for k, v in result.items() if k != 'selected'}
     for name in ('data', 'reference'):
         out[name] = [[None if v is None else str(v) for v in row] for row in out[name]]
     return out
