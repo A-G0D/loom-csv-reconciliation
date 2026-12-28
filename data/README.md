@@ -19,3 +19,8 @@ To reproduce, download the [UCI archive](https://archive.ics.uci.edu/static/publ
 and run `python data/prepare.py path/to/archive.zip` from the project root.
 The script pins the input SHA-256 and never fetches data at runtime.
 b89df4650d5c975f8359144762ec9cacd821949977c1cab8940b068eac298b46  data/bikes.csv
+
+Loom further projects bikes.csv into hourly rentals and one record per date.
+The demo joins these tables and aggregates the result. In a run export, this
+notice concerns only the bundled sample or derivations thereof. Other imported
+datasets remain subject to their own rights and attribution requirements.

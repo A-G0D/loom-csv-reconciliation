@@ -10,6 +10,9 @@ import catalog
 from profile_csv import profile, require, sha
 
 
+csv.field_size_limit(4096)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 

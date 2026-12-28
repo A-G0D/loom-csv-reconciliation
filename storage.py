@@ -1,7 +1,5 @@
 """In-memory, immutable-after-build column blocks. Empty fields are SQL NULL."""
-import csv
 from dataclasses import dataclass
-from itertools import islice
 import re
 import sys
 
@@ -9,10 +7,8 @@ import numpy as np
 
 BLOCK = 4096
 INDEX_LIMIT = 8 * 1024 * 1024
-MAX_ROWS = 2_000_000
 MAX_INT = 10**12  # bounds differences and all partial sums within int64
 INTEGER = re.compile(r'(?:0|-?[1-9][0-9]{0,12})\Z')
-csv.field_size_limit(4096)
 
 
 def pack(bits):
@@ -100,7 +96,7 @@ def index_footprint(c):
     return size
 
 
-def encode(values, kind, index=True, remaining=INDEX_LIMIT):
+def encode(values, kind, remaining, masks_needed, planes_needed):
     valid_array = np.fromiter((v != '' for v in values), dtype=bool)
     valid = pack(valid_array)
     labels = {}
@@ -128,19 +124,19 @@ def encode(values, kind, index=True, remaining=INDEX_LIMIT):
         deltas = compact(np.diff(raw, prepend=raw[0]), signed=True)
         if deltas.nbytes < data.nbytes:
             codec, data, base = 'delta', deltas, int(raw[0])
-        if index and valid and high - low < 1024:
+        if planes_needed and valid and high - low < 1024:
             width = (high - low).bit_length()
             needed = charge(len(raw), planes=width)
             if needed <= remaining:
                 planes = tuple(pack((offset >> i) & 1) for i in range(width))
                 remaining -= needed
         keys = {}
-        if index:
+        if masks_needed:
             for v in raw[valid_array]:
                 keys[int(v)] = int(v)
                 if len(keys) > 12:
                     break
-    if index and len(keys) <= 12 and charge(len(raw), masks=len(keys)) <= remaining:
+    if masks_needed and len(keys) <= 12 and charge(len(raw), masks=len(keys)) <= remaining:
         masks = {key: pack(raw == code) & valid for key, code in keys.items()}
     return Column(codec, data, base, labels, valid, low, high, masks, planes)
 
@@ -168,47 +164,32 @@ class Table:
                     index=sum(c['index'] for c in columns))
 
 
-def read_csv(stream, *, block_size=BLOCK, index=True, index_limit=INDEX_LIMIT):
-    """Consume a text iterator once, retaining at most one raw chunk plus lookahead."""
-    if type(index_limit) is not int or not 0 <= index_limit <= INDEX_LIMIT:
+def compile_table(types, rows, query, limit):
+    """Project from audited row positions. Reserve only useful masks and planes."""
+    if type(limit) is not int or not 0 <= limit <= INDEX_LIMIT:
         raise ValueError('Index budget must be 0–8 MiB in bytes')
-    if type(block_size) is not int or not 1 <= block_size <= BLOCK:
-        raise ValueError('Block size must be 1–4096')
-    remaining = index_limit if index else 0
-    reader = csv.reader(stream, strict=True)
-    names = next(reader, [])
-    if not 1 <= len(names) <= 32 or len(set(names)) != len(names):
-        raise ValueError('Expected 1–32 distinct headers')
-    if any(not n.strip() or len(n) > 80 or not n.isprintable() for n in names):
-        raise ValueError('Use printable, nonempty headers of up to 80 characters')
-    blocks, types, total = [], {}, 0
-    while True:
-        rows = list(islice(reader, block_size))
-        if not rows:
-            break
-        for i, row in enumerate(rows, total + 2):
-            if len(row) != len(names) or any('\x00' in v for v in row):
-                raise ValueError(f'Invalid record {i}. Check field count and NUL characters')
-        total += len(rows)
-        if total > MAX_ROWS:
-            raise ValueError('Limit of two million rows exceeded')
+    names = list(types)
+    group, metric = query.get('group'), query.get('metric')
+    filters = {f[0] for f in query.get('filters', []) if f[1] not in ('null', 'present')}
+    # Count(*) still needs a column for block lengths.
+    projected = list(dict.fromkeys(n for n in
+        [group, metric, *(f[0] for f in query.get('filters', []))] if n)) or names[:1]
+    positions = [(name, names.index(name)) for name in projected]
+    table = Table(types, [], len(rows), limit)
+    for start in range(0, len(rows), BLOCK):
+        chunk = rows[start:start+BLOCK]
         block = {}
-        for name, values in zip(names, zip(*rows)):
-            if not blocks:
-                numeric = any(values) and all(not v or INTEGER.fullmatch(v) for v in values)
-                types[name] = 'integer' if numeric else 'text'
-            try:
-                column = encode(values, types[name], remaining >= 256, remaining)
-                cost = reservation(column)
-                if index_footprint(column) > cost or cost > remaining:
-                    raise ValueError('Unsupported index object size')
-                remaining -= cost
-                block[name] = column
-            except ValueError as err:
-                raise ValueError(f'{name}, block {len(blocks) + 1} — {err}') from err
-        blocks.append(block)
-        del rows
-    if not blocks:
-        raise ValueError('Include at least one data row')
-    return Table(types, blocks, total, index_limit if index else 0,
-                 index_limit - remaining if index else 0)
+        for name, idx in positions:
+            remaining = limit - table.reserved
+            masks = name in filters or (name == group and query['op'] in ('count', 'sum'))
+            planes = name == metric and query['op'] == 'sum'
+            col = encode([r[idx] for r in chunk], types[name], remaining,
+                         masks and remaining >= 1024, planes and remaining >= 256)
+            cost = reservation(col)
+            if index_footprint(col) > cost or cost > remaining:
+                raise ValueError('Unsupported index object size')
+            table.reserved += cost
+            block[name] = col
+        table.blocks.append(block)
+    table.types = {name: types[name] for name in projected}
+    return table

@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS content(
 CREATE TABLE IF NOT EXISTS run(
     digest TEXT PRIMARY KEY, recipe TEXT NOT NULL);
 """
+
 def number(n, maximum=2**63 - 1, minimum=1):
     require(type(n) is int and minimum <= n <= maximum, "Invalid number.")
     return n
